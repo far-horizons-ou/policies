@@ -11,7 +11,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   ci:
-    runs-on: ubuntu-22.04
+    # This repo is public: pull requests from forks run on GitHub-hosted runners, never on the self-hosted one.
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted", "linux", "x64"]') }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
