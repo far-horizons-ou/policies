@@ -50,6 +50,10 @@ case $job in
       echo "This branch has nothing that main doesn't: nothing to classify"
       exit 0
     fi
+    # The gate runs main's copy of itself, so a branch can't change the verdict on its own change. Main has none until
+    # the change that adds it lands; that one runs its own.
+    gate=.buildkite/database-change-gate.py
+    if git cat-file -e "HEAD^1:$gate" 2>/dev/null; then git show "HEAD^1:$gate" >"$TMP/gate.py"; gate=$TMP/gate.py; fi
     git init --quiet --bare "$TMP/origin.git"
     git push --quiet "$TMP/origin.git" "$(git rev-parse HEAD^1):refs/heads/main" "HEAD:refs/heads/ci-merge"
     printf '[url "%s"]\n\tinsteadOf = https://github.com/far-horizons-ou/policies.git\n' "$TMP/origin.git" >"$TMP/gitconfig"
@@ -57,7 +61,7 @@ case $job in
       "$(git rev-parse HEAD^1)" "$(git rev-parse HEAD^2)" >"$TMP/event.json"
     GIT_CONFIG_GLOBAL="$TMP/gitconfig" GITHUB_EVENT_PATH="$TMP/event.json" GITHUB_EVENT_NAME=pull_request \
       GITHUB_REPOSITORY=far-horizons-ou/policies GITHUB_SHA="$(git rev-parse HEAD)" READ_TOKEN=none \
-      python3 -I .buildkite/database-change-gate.py
+      python3 -I "$gate"
     ;;
   *) echo "unknown job $job" >&2; exit 2 ;;
 esac
