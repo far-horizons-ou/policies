@@ -1,15 +1,13 @@
-"""Exercise the exact workflow script using throwaway Git repositories."""
+"""Exercise the exact gate script using throwaway Git repositories."""
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from textwrap import dedent
 import unittest
 
-WORKFLOW = Path(__file__).resolve().parents[1] / "workflows/database-change-gate.yml"
-SCRIPT = dedent(WORKFLOW.read_text(encoding="utf-8").split("        run: |\n", 1)[1])
+SCRIPT = (Path(__file__).resolve().parents[2] / ".buildkite/database-change-gate.py").read_text(encoding="utf-8")
 
 
 class DatabaseGateTest(unittest.TestCase):

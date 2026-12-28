@@ -1,0 +1,23 @@
+# policies CI on Buildkite: https://buildkite.com/farhorizons/policies, on the self-hosted fh-ci queue on shipyard-runner.
+# Buildkite keeps these steps in the pipeline's settings and this file mirrors them: change both. Every branch and pull
+# request builds, and main; a newer push cancels the older build of a branch other than main. The build reports one
+# GitHub commit status named `ci`, the check pull requests merge on (the repo's required-pr-ci ruleset).
+agents:
+  queue: fh-ci
+notify:
+  - github_commit_status:
+      context: ci
+steps:
+  - label: site
+    command: .buildkite/ci.sh site
+    timeout_in_minutes: 30
+  # Branch builds only, with its own GitHub status as the old workflow's check had. It was never a required check, so a
+  # red gate doesn't fail `ci`.
+  - label: database-change-gate
+    command: .buildkite/ci.sh database-change-gate
+    if: build.branch != pipeline.default_branch
+    soft_fail: true
+    timeout_in_minutes: 5
+    notify:
+      - github_commit_status:
+          context: database-change-gate
