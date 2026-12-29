@@ -10,7 +10,7 @@ We use third party subprocessors, such as cloud computing providers and customer
 The following is a list of personal data subprocessors we use:
 
 - [Cloudflare](https://www.cloudflare.com/trust-hub/gdpr/). Application hosting and file storage in the EU, with a separate EU backup copy of stored files.
-- [DigitalOcean](https://www.digitalocean.com/legal/gdpr/). Database hosting in Frankfurt, Germany.
+- [DigitalOcean](https://www.digitalocean.com/legal/gdpr/). Database hosting and the backup server in Frankfurt, Germany.
 - [Amazon Web Services](https://aws.amazon.com/compliance/gdpr-center/). Isolated disaster-recovery backups in Ireland.
 - [Clerk](https://clerk.com/legal/privacy). Authentication and user management.
 - [Stripe](https://stripe.com/privacy). Payment processing.
