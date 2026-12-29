@@ -9,10 +9,11 @@ We use third party subprocessors, such as cloud computing providers and customer
 
 The following is a list of personal data subprocessors we use:
 
-- [Amazon Web Services](https://aws.amazon.com/compliance/gdpr-center/). Cloud services provider for file storage (S3).
-- [Vercel](https://vercel.com/legal/privacy-policy). Application hosting platform.
-- [Neon](https://neon.tech/privacy-policy). Database hosting (PostgreSQL).
+- [Cloudflare](https://www.cloudflare.com/trust-hub/gdpr/). Application hosting (Workers) and file storage in the EU (R2), with a daily backup copy of stored files in a second EU R2 bucket.
+- [DigitalOcean](https://www.digitalocean.com/legal/gdpr/). Database hosting (PostgreSQL) in Frankfurt, Germany.
+- [Amazon Web Services](https://aws.amazon.com/compliance/gdpr-center/). Isolated database backups in Ireland (S3).
 - [Clerk](https://clerk.com/legal/privacy). Authentication and user management.
 - [Stripe](https://stripe.com/privacy). Payment processing.
-- [Sentry](https://blog.sentry.io/2018/03/14/gdpr-sentry-and-you). Error reporting software.
-- [Mailgun](https://www.mailgun.com/gdpr/). Transactional email service.
+- [Sentry](https://blog.sentry.io/2018/03/14/gdpr-sentry-and-you). Error reporting software, with EU data storage in Frankfurt, Germany.
+- [Mailgun](https://www.mailgun.com/gdpr/). Inbound order email forwarding, on EU servers.
+- [Resend](https://resend.com/legal/privacy-policy). Transactional email, sent from the EU (Ireland).
